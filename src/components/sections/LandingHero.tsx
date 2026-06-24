@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Sparkles, Mic, Heart, ChevronRight } from "lucide-react";
+import { Sparkles, Mic, Heart, ChevronRight, ArrowRight, Lock } from "lucide-react";
 import VoiceStoryline from "./VoiceStoryline";
 import WhatHappensNext from "./WhatHappensNext";
 import LearningProfileBuilder from "./LearningProfileBuilder";
+import FutureYou from "./FutureYou";
+import ArdysGrowth from "./ArdysGrowth";
 import ArdyLearns from "./ArdyLearns";
 import PersonalizeName from "./PersonalizeName";
 import FinalCommitment from "./FinalCommitment";
@@ -133,7 +135,7 @@ export default function LandingHero() {
   const [buttonVisible, setButtonVisible] = useState(initiallyCompleted);
 
   // Section state and exit transition orchestrator
-  const [activeSection, setActiveSection] = useState<'hero' | 'story' | 'comparison' | 'profile' | 'learning' | 'personalize' | 'commitment' | 'success'>('hero');
+  const [activeSection, setActiveSection] = useState<'hero' | 'story' | 'comparison' | 'profile' | 'future' | 'growth' | 'learning' | 'personalize' | 'commitment' | 'success'>('hero');
   const [isExiting, setIsExiting] = useState(false);
   const [slideDirection, setSlideDirection] = useState<'forward' | 'backward'>('forward');
   const [storyPhase, setStoryPhase] = useState<0 | 1 | 2 | 3 | 4>(0);
@@ -238,7 +240,7 @@ export default function LandingHero() {
     <div
       className="relative h-screen max-h-screen w-full flex flex-col justify-start overflow-hidden font-sans select-none"
       style={{
-        backgroundImage: "url('/ardy/Ardygo-background.png')",
+        backgroundImage: "url('/ardy/acreen1-background.png')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -383,13 +385,14 @@ export default function LandingHero() {
               initial={{ opacity: 0, y: -15 }}
               animate={isExiting ? { y: -100, opacity: 0, filter: "blur(3px)" } : (headFootVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: -15 })}
               transition={{ duration: 0.75, ease: [0.4, 0, 0.2, 1], delay: 0.05 }}
-              className="w-full max-w-[1440px] mx-auto px-10 py-5 flex items-center justify-center z-30"
+              className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1440px] px-10 py-8 flex items-center justify-center z-30 pointer-events-none"
             >
-              <Link href="/" className="flex items-center justify-center group no-underline">
-                <span className="text-2xl md:text-3xl lg:text-[32px] font-display font-bold text-[#1d1d1f] tracking-tight hover:text-[#5b3cc4] transition-colors duration-250">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#5b3cc4]" fill="currentColor" />
+                <span className="text-[28px] md:text-[32px] font-display font-bold text-[#1d1d1f] tracking-tight">
                   Ardygo
                 </span>
-              </Link>
+              </div>
             </motion.header>
 
             {/* Main Grid Content (Symmetric 3-column layout) */}
@@ -402,9 +405,12 @@ export default function LandingHero() {
                   initial={{ opacity: 0, y: 10, filter: "blur(5px)" }}
                   animate={isExiting ? { x: -250, opacity: 0, filter: "blur(3px)" } : (leftBadgeVisible ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 10, filter: "blur(5px)" })}
                   transition={isExiting ? { duration: 0.5, ease: "easeIn" } : { duration: 0.6, ease: "easeOut" }}
-                  className="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-[#50369b] mb-4.5"
+                  className="mb-4"
                 >
-                  + AI ACCOUNTABILITY ASSISTANT
+                  <div className="inline-flex items-center gap-1.5 bg-white/40 backdrop-blur-md px-3 py-1 rounded-full text-[10px] md:text-[11px] font-bold text-[#5b3cc4] tracking-wider uppercase border border-white/20">
+                    <Sparkles className="w-3.5 h-3.5" fill="currentColor" />
+                    <span>For the things that matter</span>
+                  </div>
                 </motion.div>
 
                 {/* Heading with typing animation (2.3s start) */}
@@ -416,9 +422,9 @@ export default function LandingHero() {
                   font-bold
                   text-[45px]
                   md:text-[60px]
-                  lg:text-[68px]
-                  xl:text-[76px]
-                  leading-[1.08]
+                  lg:text-[64px]
+                  xl:text-[68px]
+                  leading-[1.1]
                   tracking-[-0.03em]
                   text-[#1d1d1f]
                   mb-6
@@ -427,16 +433,16 @@ export default function LandingHero() {
                 >
                   {typingCompleted ? (
                     <>
-                      You know{"\n"}what to do.{"\n"}
-                      <span className="text-[#5b3cc4]">You just{"\n"}don't do it.</span>
+                      You know<br />what to do.<br />
+                      <span className="text-[#5b3cc4]">You just<br />don't follow<br />through.</span>
                     </>
                   ) : leftTitleVisible ? (
                     <Typewriter
                       segments={[
                         { text: "You know\nwhat to do.\n" },
-                        { text: "You just\ndon't do it.", className: "text-[#5b3cc4]" }
+                        { text: "You just\ndon't follow\nthrough.", className: "text-[#5b3cc4]" }
                       ]}
-                      delay={85}
+                      delay={65}
                       onComplete={() => {
                         // Wait 1.8s then fade in description and header/footer
                         setTimeout(() => {
@@ -450,32 +456,33 @@ export default function LandingHero() {
                   ) : (
                     // Preserve layout height to prevent CLS shift
                     <span className="opacity-0 whitespace-pre-line">
-                      You know{"\n"}what to do.{"\n"}You just{"\n"}don't do it.
+                      You know{"\n"}what to do.{"\n"}You just{"\n"}don't follow{"\n"}through.
                     </span>
                   )}
                 </motion.h1>
 
                 {/* Description Paragraph (3.2s) */}
-                <motion.p
+                <motion.div
                   initial={{ opacity: 0, y: 10, filter: "blur(5px)" }}
                   animate={isExiting ? { x: -300, opacity: 0, filter: "blur(4px)" } : (leftDescVisible ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 10, filter: "blur(5px)" })}
                   transition={isExiting ? { duration: 0.55, ease: "easeIn", delay: 0.08 } : { duration: 0.6, ease: "easeOut" }}
-                  className="text-base md:text-lg lg:text-[19px] font-normal text-[#6e6e73] mb-8 leading-relaxed max-w-[340px]"
+                  className="text-[14px] md:text-[15px] font-medium text-[#4a4a52] mb-8 leading-relaxed max-w-[340px] space-y-4"
                 >
-                  Ardar understands your behavior, adapts to you, and keeps you accountable—
-                  <span className="text-[#5b3cc4] font-semibold">always.</span>
-                </motion.p>
+                  <p>Most people don't fail because they don't know what to do.</p>
+                  <p>They fail because eventually, everything stops reminding them.</p>
+                  <p><span className="text-[#5b3cc4] font-bold">Ardy remembers what matters,</span><br />so you can focus on becoming it.</p>
+                </motion.div>
               </div>
 
-              {/* Center Column: Mascot (lg:col-span-4 for proper center layout) */}
-              <div className="lg:col-span-4 flex flex-col items-center justify-center relative min-h-0 h-full max-h-[110\vh] lg:max-h-full space-y-6">
+              {/* Center Column: Mascot */}
+              <div className="lg:col-span-4 flex flex-col items-center justify-center min-h-0 h-full max-h-[110vh] lg:max-h-full space-y-6 pointer-events-none">
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={isExiting ? { y: 400, opacity: 0, scale: 0.9, filter: "blur(6px)" } : { y: 0, opacity: 1, scale: 1 }}
                   transition={isExiting ? { type: "spring", stiffness: 130, damping: 16, delay: 0.04 } : { duration: 0.8, ease: "easeOut" }}
-                  className="relative z-10 flex items-center justify-center select-none"
+                  className="fixed bottom-[110px] md:bottom-[130px] lg:bottom-[12vh] xl:bottom-[13vh] left-[52%] md:left-[51.5%] -translate-x-1/2 z-10 flex items-center justify-center select-none pointer-events-auto"
                 >
-                  {/* Premium Glow Behind Ardy */}
+                  {/* Premium Glow Behind Ardy (Removed because the background has its own glow, but keeping just in case) */}
                   <div
                     className="
                     absolute
@@ -483,9 +490,9 @@ export default function LandingHero() {
                     scale-[1.3]
                     rounded-full
                     bg-gradient-to-r
-                    from-violet-400/20
-                    via-purple-300/15
-                    to-pink-300/15
+                    from-violet-400/10
+                    via-purple-300/10
+                    to-pink-300/10
                     blur-[120px]
                     -z-10
                     "
@@ -495,24 +502,24 @@ export default function LandingHero() {
                   <motion.div 
                     animate={isExiting ? { y: -200, opacity: 0, scale: 0.5 } : { y: 0, opacity: 1, scale: 1 }}
                     transition={isExiting ? { type: "spring", stiffness: 150, damping: 15, delay: 0.1 } : { duration: 0.3 }}
-                    className="absolute top-[10%] right-[0%] md:right-[3%] lg:right-[6%] bg-[#efe8ff]/95 backdrop-blur-md p-2.5 rounded-full shadow-[0_10px_35px_rgba(80,54,155,0.06)] flex items-center justify-center z-20 animate-bounce"
+                    className="absolute top-[10%] right-[0%] md:right-[3%] lg:right-[6%] bg-white p-2.5 rounded-full shadow-[0_10px_35px_rgba(80,54,155,0.08)] flex items-center justify-center z-20 animate-bounce"
                     style={{ animationDuration: "3.5s" }}
                   >
                     <Heart className="w-4 h-4 md:w-5 md:h-5 text-[#5b3cc4] fill-[#5b3cc4]" />
                     {/* Bubble Tail */}
-                    <div className="absolute bottom-[-5px] left-[25%] w-2.5 h-2.5 bg-[#efe8ff] shadow-[2px_2px_2px_rgba(0,0,0,0.01)] rotate-45 transform" />
+                    <div className="absolute bottom-[-5px] left-[25%] w-2.5 h-2.5 bg-white shadow-[2px_2px_2px_rgba(0,0,0,0.01)] rotate-45 transform" />
                   </motion.div>
 
                   <motion.img
                     whileHover={{ scale: 1.06 }}
                     transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1], delay: 0.08 }}
-                    src="/ardy/Ardy_copy.png"
+                    src="/ardy/section1-ardy.png"
                     alt="Ardy the mascot"
-                    className="w-auto h-auto max-h-[55vh] lg:max-h-[76vh] xl:max-h-[82vh] object-contain drop-shadow-2xl cursor-pointer"
+                    className="w-[120px] md:w-[220px] lg:w-[380px] xl:w-[480px] h-auto object-contain drop-shadow-[0_20px_40px_rgba(80,54,155,0.15)] cursor-pointer relative z-10"
                   />
                 </motion.div>
 
-                {/* Shall we go Button (Appears after animations complete with infinite attention wiggles) */}
+                {/* Tell Ardy Button (Appears after animations complete) */}
                 <AnimatePresence>
                   {buttonVisible && (
                     <motion.div
@@ -520,7 +527,7 @@ export default function LandingHero() {
                       animate={isExiting ? { scale: 0.3, opacity: 0, y: 80 } : { opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 15, scale: 0.95 }}
                       transition={isExiting ? { duration: 0.5, ease: "easeIn", delay: 0.12 } : { duration: 0.5, ease: "easeOut" }}
-                      className="z-20"
+                      className="fixed bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center z-40 w-full"
                     >
                       <motion.button
                         whileHover={{ scale: 1.05 }}
@@ -531,18 +538,8 @@ export default function LandingHero() {
                           y: [0, -3, 0, -3, 0],
                         }}
                         transition={{
-                          scale: {
-                            repeat: Infinity,
-                            repeatDelay: 2.2,
-                            duration: 1.2,
-                            ease: "easeInOut"
-                          },
-                          y: {
-                            repeat: Infinity,
-                            repeatDelay: 2.2,
-                            duration: 1.2,
-                            ease: "easeInOut"
-                          }
+                          scale: { repeat: Infinity, repeatDelay: 2.2, duration: 1.2, ease: "easeInOut" },
+                          y: { repeat: Infinity, repeatDelay: 2.2, duration: 1.2, ease: "easeInOut" }
                         }}
                         className="
                         bg-[#5b3cc4]
@@ -550,29 +547,34 @@ export default function LandingHero() {
                         text-white
                         font-display
                         font-semibold
-                        text-base
-                        md:text-[17px]
-                        px-10
-                        py-3.5
+                        text-[18px]
+                        px-14
+                        py-4
                         rounded-full
-                        shadow-[0_12px_28px_rgba(91,60,196,0.25)]
+                        shadow-[0_12px_28px_rgba(91,60,196,0.3)]
                         flex
                         items-center
-                        space-x-2
+                        justify-center
+                        space-x-3
                         group
                         cursor-pointer
+                        w-[280px]
                         "
                       >
-                        <span>Shall we go</span>
-                        <ChevronRight className="w-4.5 h-4.5 transition-transform group-hover:translate-x-1" />
+                        <span>Tell Ardy</span>
+                        <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                       </motion.button>
+                      <div className="flex items-center gap-1.5 mt-4 text-[#86868b] text-[12px] font-medium bg-white/40 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/20">
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>Your words are private and secure.</span>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
 
               {/* Right Column: Chat Bubbles (Pop up sequentially and type out dynamically) */}
-              <div className="lg:col-span-4 flex flex-col space-y-4 justify-center py-2 h-full overflow-hidden max-h-[45vh] lg:max-h-full lg:pl-16">
+              <div className="lg:col-span-4 flex flex-col space-y-4 justify-center py-2 h-full overflow-visible max-h-[45vh] lg:max-h-full lg:pl-8">
                 
                 {/* Bubble 1 */}
                 {bubble1Active && (
@@ -585,27 +587,38 @@ export default function LandingHero() {
                     }}
                     animate={isExiting ? { x: 300, opacity: 0, scale: 0.85, filter: "blur(4px)" } : { x: 0, opacity: 1, scale: 1, filter: "blur(0px)" }}
                     transition={isExiting ? { type: "spring", stiffness: 130, damping: 14, delay: 0.02 } : { duration: 0.6, ease: "easeOut" }}
-                    className="flex flex-col text-left max-w-[90%] sm:max-w-[390px] self-end lg:self-start"
+                    className="flex flex-col text-left max-w-[90%] sm:max-w-[700px] self-end lg:self-end"
                   >
-                    <span className="text-[10px] font-semibold text-[#86868b] tracking-wider mb-1.5 ml-4 uppercase">
-                      Ardy
-                    </span>
-                    {/* Bubble color is a beautiful light violet (#efe8ff/95) matching the brand background */}
-                    <div className="bg-[#efe8ff]/95 backdrop-blur-2xl px-6 py-4.5 rounded-[22px] rounded-tr-xs shadow-[0_15px_45px_rgba(80,54,155,0.06)] flex items-center justify-between min-h-[60px]">
-                      <span className="text-lg lg:text-[20px] font-semibold text-[#1c0b49] tracking-tight">
-                        {typingCompleted ? (
-                          "Hey there! I'm Ardy."
-                        ) : (
-                          <Typewriter
-                            segments={[{ text: "Hey there! I'm Ardy." }]}
-                            delay={60}
-                            onComplete={() => {
-                              // Trigger Bubble 2 after 2.5 seconds reading delay
-                              setTimeout(() => setBubble2Active(true), 2500);
-                            }}
-                          />
-                        )}
-                      </span>
+                    <div className="flex items-end gap-3 w-full">
+                      <div className="w-full sm:w-[360px] h-[160px] rounded-[18px] shadow-[0_12px_40px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col">
+                        {/* iOS Notification Header */}
+                        <div className="bg-[#f5f5f7] flex items-center justify-between px-4 py-2.5 shrink-0">
+                          <div className="flex items-center gap-2">
+                            <div className="w-[22px] h-[22px] rounded-full overflow-hidden bg-[#f4f2fa] shadow-sm flex items-center justify-center border border-gray-200">
+                              <img src="/ardy/section1-ardy.png" alt="Ardygo" className="w-[18px] h-[18px] object-contain" />
+                            </div>
+                            <span className="text-[13px] text-black font-medium tracking-wide">ARDYGO</span>
+                          </div>
+                          <span className="text-[13px] text-black/60">now</span>
+                        </div>
+                        {/* iOS Notification Body */}
+                        <div className="bg-[#f4f2fa] flex flex-col flex-1 overflow-hidden px-4 pt-2.5 pb-4">
+                          <div className="font-semibold text-[19px] text-black mb-0.5 shrink-0">Ardy</div>
+                          <span className="text-[18px] text-black/90 leading-snug">
+                            {typingCompleted ? (
+                              <>Hey there. I'm <span className="text-[#5b3cc4] font-bold">Ardy</span>.</>
+                            ) : (
+                              <Typewriter
+                                segments={[{ text: "Hey there. I'm " }, { text: "Ardy", className: "text-[#5b3cc4] font-bold" }, { text: "." }]}
+                                delay={60}
+                                onComplete={() => {
+                                  setTimeout(() => setBubble2Active(true), 2000);
+                                }}
+                              />
+                            )}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -621,41 +634,39 @@ export default function LandingHero() {
                     }}
                     animate={isExiting ? { x: 350, opacity: 0, scale: 0.85, filter: "blur(4px)" } : { x: 0, opacity: 1, scale: 1, filter: "blur(0px)" }}
                     transition={isExiting ? { type: "spring", stiffness: 130, damping: 14, delay: 0.08 } : { duration: 0.6, ease: "easeOut" }}
-                    className="flex flex-col text-left max-w-[90%] sm:max-w-[390px] self-end lg:self-start"
+                    className="flex flex-col text-left max-w-[90%] sm:max-w-[400px] self-end lg:self-end"
                   >
-                    <span className="text-[10px] font-semibold text-[#86868b] tracking-wider mb-1.5 ml-4 uppercase">
-                      Ardy
-                    </span>
-                    <div className="bg-[#efe8ff]/95 backdrop-blur-2xl px-6 py-4.5 rounded-[22px] rounded-tr-xs shadow-[0_15px_45px_rgba(80,54,155,0.06)] flex items-center justify-between space-x-3 min-h-[60px]">
-                      <span className="text-lg lg:text-[20px] font-semibold text-[#1c0b49] tracking-tight">
-                        {typingCompleted ? (
-                          "I remember what matters."
-                        ) : (
-                          <Typewriter
-                            segments={[{ text: "I remember what matters." }]}
-                            delay={60}
-                            onComplete={() => {
-                              // Show heart and trigger Bubble 3 after 2.5 seconds reading delay
-                              setBubble2HeartVisible(true);
-                              setTimeout(() => setBubble3Active(true), 2500);
-                            }}
-                          />
-                        )}
-                      </span>
-                      
-                      {/* Heart appears dynamically after typing completes */}
-                      <AnimatePresence>
-                        {bubble2HeartVisible && (
-                          <motion.div
-                            initial={{ scale: 0, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0, opacity: 0 }}
-                            transition={{ type: "spring", stiffness: 200, damping: 10 }}
-                          >
-                            <Heart className="w-5 h-5 text-[#5b3cc4] fill-[#5b3cc4] shrink-0" />
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                    <div className="flex items-end gap-3 w-full">
+                      <div className="w-full sm:w-[360px] h-[160px] rounded-[18px] shadow-[0_12px_40px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col">
+                        {/* iOS Notification Header */}
+                        <div className="bg-[#f5f5f7] flex items-center justify-between px-4 py-2.5 shrink-0">
+                          <div className="flex items-center gap-2">
+                            <div className="w-[22px] h-[22px] rounded-full overflow-hidden bg-[#f4f2fa] shadow-sm flex items-center justify-center border border-gray-200">
+                              <img src="/ardy/section1-ardy.png" alt="Ardygo" className="w-[18px] h-[18px] object-contain" />
+                            </div>
+                            <span className="text-[13px] text-black font-medium tracking-wide">ARDYGO</span>
+                          </div>
+                          <span className="text-[13px] text-black/60">now</span>
+                        </div>
+                        {/* iOS Notification Body */}
+                        <div className="bg-[#f4f2fa] flex flex-col flex-1 overflow-hidden px-4 pt-2.5 pb-4">
+                          <div className="font-semibold text-[19px] text-black mb-0.5 shrink-0">Ardy</div>
+                          <span className="text-[18px] text-black/90 leading-snug">
+                            {typingCompleted ? (
+                              <>You don't need another <span className="text-[#5b3cc4] font-bold">task app</span>.</>
+                            ) : (
+                              <Typewriter
+                                segments={[{ text: "You don't need another " }, { text: "task app", className: "text-[#5b3cc4] font-bold" }, { text: "." }]}
+                                delay={60}
+                                onComplete={() => {
+                                  setBubble2HeartVisible(true);
+                                  setTimeout(() => setBubble3Active(true), 2000);
+                                }}
+                              />
+                            )}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -671,32 +682,42 @@ export default function LandingHero() {
                     }}
                     animate={isExiting ? { x: 400, opacity: 0, scale: 0.85, filter: "blur(4px)" } : { x: 0, opacity: 1, scale: 1, filter: "blur(0px)" }}
                     transition={isExiting ? { type: "spring", stiffness: 130, damping: 14, delay: 0.14 } : { duration: 0.6, ease: "easeOut" }}
-                    className="flex flex-col text-left max-w-[90%] sm:max-w-[390px] self-end lg:self-start relative"
+                    className="flex flex-col text-left max-w-[90%] sm:max-w-[400px] self-end lg:self-end relative"
                   >
-                    <span className="text-[10px] font-semibold text-[#86868b] tracking-wider mb-1.5 ml-4 uppercase">
-                      Ardy
-                    </span>
-                    <div className="bg-[#efe8ff]/95 backdrop-blur-2xl px-6 py-5.5 rounded-[22px] rounded-tr-xs shadow-[0_15px_45px_rgba(80,54,155,0.06)] flex flex-col justify-center min-h-[120px]">
-                      <span className="text-lg lg:text-[20px] font-semibold text-[#1c0b49] tracking-tight leading-relaxed">
-                        {typingCompleted ? (
-                          <>
-                            What's the biggest thing you're{" "}
-                            <span className="text-[#5b3cc4] font-bold">procrastinating</span> on right now?
-                          </>
-                        ) : (
-                          <Typewriter
-                            segments={[
-                              { text: "What's the biggest thing you're " },
-                              { text: "procrastinating", className: "text-[#5b3cc4] font-bold" },
-                              { text: " on right now?" }
-                            ]}
-                            delay={60}
-                            onComplete={() => {
-                              setTimeout(() => setButtonVisible(true), 600);
-                            }}
-                          />
-                        )}
-                      </span>
+                    <div className="flex items-end gap-3 w-full">
+                      <div className="w-full sm:w-[360px] h-[160px] rounded-[18px] shadow-[0_12px_40px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col">
+                        {/* iOS Notification Header */}
+                        <div className="bg-[#f5f5f7] flex items-center justify-between px-4 py-2.5 shrink-0">
+                          <div className="flex items-center gap-2">
+                            <div className="w-[22px] h-[22px] rounded-full overflow-hidden bg-[#f4f2fa] shadow-sm flex items-center justify-center border border-gray-200">
+                              <img src="/ardy/section1-ardy.png" alt="Ardygo" className="w-[18px] h-[18px] object-contain" />
+                            </div>
+                            <span className="text-[13px] text-black font-medium tracking-wide">ARDYGO</span>
+                          </div>
+                          <span className="text-[13px] text-black/60">now</span>
+                        </div>
+                        {/* iOS Notification Body */}
+                        <div className="bg-[#f4f2fa] flex flex-col flex-1 overflow-hidden px-4 pt-2.5 pb-4">
+                          <div className="font-semibold text-[19px] text-black mb-0.5 shrink-0">Ardy</div>
+                          <span className="text-[18px] text-black/90 leading-snug">
+                            {typingCompleted ? (
+                              <>You tell me what matters.<br />I'll make sure it doesn't <span className="text-[#5b3cc4] font-bold">disappear</span>.</>
+                            ) : (
+                              <Typewriter
+                                segments={[
+                                  { text: "You tell me what matters.\nI'll make sure it doesn't " },
+                                  { text: "disappear", className: "text-[#5b3cc4] font-bold" },
+                                  { text: "." }
+                                ]}
+                                delay={60}
+                                onComplete={() => {
+                                  setTimeout(() => setButtonVisible(true), 600);
+                                }}
+                              />
+                            )}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -748,6 +769,34 @@ export default function LandingHero() {
           >
             <LearningProfileBuilder 
               onBack={() => setActiveSection('comparison')}
+              onNextSection={() => setActiveSection('future')}
+            />
+          </motion.div>
+        ) : activeSection === 'future' ? (
+          <motion.div
+            key="future"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45 }}
+            className="flex-1 flex flex-col justify-start"
+          >
+            <FutureYou 
+              onBack={() => setActiveSection('profile')}
+              onNextSection={() => setActiveSection('growth')}
+            />
+          </motion.div>
+        ) : activeSection === 'growth' ? (
+          <motion.div
+            key="growth"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45 }}
+            className="flex-1 flex flex-col justify-start bg-[#f8f7fb]"
+          >
+            <ArdysGrowth 
+              onBack={() => setActiveSection('future')}
               onNextSection={() => setActiveSection('learning')}
             />
           </motion.div>
@@ -761,7 +810,7 @@ export default function LandingHero() {
             className="flex-1 flex flex-col justify-start"
           >
             <ArdyLearns
-              onBack={() => setActiveSection('profile')}
+              onBack={() => setActiveSection('growth')}
               onNextSection={() => setActiveSection('personalize')}
             />
           </motion.div>
@@ -774,7 +823,10 @@ export default function LandingHero() {
             transition={{ duration: 0.45 }}
             className="flex-1 flex flex-col justify-start"
           >
-            <PersonalizeName onNextSection={() => setActiveSection('commitment')} />
+            <PersonalizeName 
+              onBack={() => setActiveSection('learning')}
+              onNextSection={() => setActiveSection('commitment')} 
+            />
           </motion.div>
         ) : activeSection === 'commitment' ? (
           <motion.div
@@ -785,7 +837,10 @@ export default function LandingHero() {
             transition={{ duration: 0.45 }}
             className="flex-1 flex flex-col justify-start"
           >
-            <FinalCommitment onNextSection={() => setActiveSection('success')} />
+            <FinalCommitment 
+              onBack={() => setActiveSection('personalize')}
+              onNextSection={() => setActiveSection('success')} 
+            />
           </motion.div>
         ) : (
           <motion.div
@@ -796,7 +851,9 @@ export default function LandingHero() {
             transition={{ duration: 0.45 }}
             className="flex-1 flex flex-col justify-start"
           >
-            <SuccessLetter />
+            <SuccessLetter 
+              onBack={() => setActiveSection('commitment')}
+            />
           </motion.div>
         )}
       </AnimatePresence>

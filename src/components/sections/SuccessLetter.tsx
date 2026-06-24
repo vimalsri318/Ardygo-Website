@@ -2,12 +2,12 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
-import { Heart, Lock, Upload, ArrowRight, Folder, Calendar, Flag, Sparkles, Ellipsis, X, Share2 } from "lucide-react";
+import { Heart, Lock, Upload, ArrowRight, ArrowLeft, Folder, Calendar, Flag, Sparkles, Ellipsis, X, Share2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import Link from "next/link";
 
-export default function SuccessLetter() {
+export default function SuccessLetter({ onBack }: { onBack?: () => void }) {
   const shareCardRef = useRef<HTMLDivElement>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -36,7 +36,20 @@ export default function SuccessLetter() {
 
   return (
     <div className="relative h-screen w-full bg-[#efebff] overflow-hidden flex flex-col items-center justify-center">
-      
+
+      {/* ── Toolbar Back Arrow ── */}
+      {onBack && (
+        <div className="absolute top-4 left-4 md:top-8 md:left-8 z-50">
+          <button
+            onClick={onBack}
+            className="flex items-center space-x-2 text-sm font-semibold text-[#1c0b49]/80 hover:text-[#5b3cc4] transition-colors cursor-pointer bg-white/50 backdrop-blur-md px-4 py-2 rounded-full shadow-sm"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back</span>
+          </button>
+        </div>
+      )}
+
       {/* Main 3-Column Layout */}
       <div className="w-full max-w-[1400px] flex flex-col lg:flex-row items-center justify-between px-8 relative z-10 gap-12 lg:gap-8 h-full py-12">
         

@@ -2,9 +2,9 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
-import { ArrowRight, Heart, Pin, Flag, ShieldCheck, ArrowDown } from "lucide-react";
+import { ArrowRight, ArrowLeft, Heart, Pin, Flag, ShieldCheck, ArrowDown } from "lucide-react";
 
-export default function FinalCommitment({ onNextSection }: { onNextSection: () => void }) {
+export default function FinalCommitment({ onBack, onNextSection }: { onBack?: () => void, onNextSection: () => void }) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onNextSection();
@@ -12,6 +12,19 @@ export default function FinalCommitment({ onNextSection }: { onNextSection: () =
 
   return (
     <section className="relative min-h-screen w-full bg-[#f8f7ff] overflow-hidden flex flex-col items-center pt-8">
+
+      {/* ── Toolbar Back Arrow ── */}
+      {onBack && (
+        <div className="absolute top-4 left-4 md:top-8 md:left-8 z-50">
+          <button
+            onClick={onBack}
+            className="flex items-center space-x-2 text-sm font-semibold text-[#1c0b49]/80 hover:text-[#5b3cc4] transition-colors cursor-pointer bg-white/50 backdrop-blur-md px-4 py-2 rounded-full shadow-sm"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back</span>
+          </button>
+        </div>
+      )}
 
       <div className="flex-1 w-full max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center justify-between px-6 py-12 gap-8 lg:gap-4 relative z-10">
         

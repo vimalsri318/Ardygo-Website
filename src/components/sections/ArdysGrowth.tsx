@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Check, Flame, TrendingUp, Zap, Target, Star, BarChart2, Diamond } from "lucide-react";
+import { Check, Flame, TrendingUp, Zap, Target, Star, BarChart2, Diamond, ChevronRight, ArrowLeft } from "lucide-react";
 
 import { Transition } from "motion/react";
 
@@ -12,7 +12,7 @@ const SPRING_SLOW: Transition = {
   damping: 15,
 };
 
-export default function ArdysGrowth() {
+export default function ArdysGrowth({ onBack, onNextSection }: { onBack?: () => void, onNextSection?: () => void }) {
   const [scale, setScale] = useState(1);
 
   // Auto-scaling logic to fit the 1440x1024 canvas perfectly into the screen without wrapping
@@ -50,6 +50,38 @@ export default function ArdysGrowth() {
 
   return (
     <div className="relative w-full h-screen bg-[#f8f7fb] overflow-hidden flex items-center justify-center font-sans">
+      
+      {/* ── Toolbar Back Arrow ── */}
+      {onBack && (
+        <div className="absolute top-4 left-4 md:top-8 md:left-8 z-50">
+          <button
+            onClick={onBack}
+            className="flex items-center space-x-2 text-sm font-semibold text-[#1c0b49]/80 hover:text-[#5b3cc4] transition-colors cursor-pointer bg-white/50 backdrop-blur-md px-4 py-2 rounded-full shadow-sm"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back</span>
+          </button>
+        </div>
+      )}
+
+      {/* ── Continue CTA ── */}
+      {onNextSection && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 8.5, duration: 0.8 }}
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-50"
+        >
+          <button
+            onClick={onNextSection}
+            className="bg-[#5b3cc4] hover:bg-[#4d30ab] text-white text-sm font-bold px-8 py-3 rounded-full shadow-lg flex items-center space-x-2 group cursor-pointer transition-all hover:scale-105"
+          >
+            <span>See How Ardy Adapts to You</span>
+            <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          </button>
+        </motion.div>
+      )}
+
       {/* ── SCALING CANVAS ── */}
       <div
         className="relative shrink-0"

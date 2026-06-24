@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { motion, animate, useInView } from "motion/react";
-import { Heart, UserPlus, CheckCircle2, Smile, Sun, Trophy, Target, Flag, CalendarDays, Flame, Play, Clock } from "lucide-react";
+import { Heart, UserPlus, CheckCircle2, Smile, Sun, Trophy, Target, Flag, CalendarDays, Flame, Play, Clock, ChevronRight, ArrowLeft } from "lucide-react";
 
 const SPRING = { type: "spring", stiffness: 180, damping: 25, mass: 0.9 } as const;
 
-export default function FutureYou() {
+export default function FutureYou({ onBack, onNextSection }: { onBack?: () => void, onNextSection?: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-10%" });
 
@@ -53,7 +53,18 @@ export default function FutureYou() {
       <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-[#e9dfff]/40 rounded-full blur-[120px] -z-10 pointer-events-none" />
       
       {/* ── Header Toolbar ── */}
-      <div className="w-full max-w-[1440px] mx-auto flex items-center justify-end py-1 z-30 shrink-0">
+      <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between py-1 z-30 shrink-0">
+        <div className="flex items-center">
+          {onBack && (
+            <button
+              onClick={onBack}
+              className="flex items-center space-x-2 text-sm font-semibold text-[#1c0b49]/80 hover:text-[#5b3cc4] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back</span>
+            </button>
+          )}
+        </div>
         <button className="bg-[#5b3cc4] hover:bg-[#4d30ab] text-white text-sm font-bold px-5 py-2 rounded-full shadow-md flex items-center space-x-2 transition-all hover:scale-105 cursor-pointer">
           <span>Join Early Access</span>
           <span>→</span>
@@ -353,6 +364,24 @@ export default function FutureYou() {
             ))}
           </div>
         </motion.div>
+
+        {/* ── Continue CTA ── */}
+        {onNextSection && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 2.0 }}
+            className="flex justify-center pt-2 pb-6 z-30 shrink-0"
+          >
+            <button
+              onClick={onNextSection}
+              className="bg-[#5b3cc4] hover:bg-[#4d30ab] text-white text-sm font-bold px-8 py-3 rounded-full shadow-md flex items-center space-x-2 group cursor-pointer transition-all hover:scale-105"
+            >
+              <span>See Ardy's Growth</span>
+              <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </button>
+          </motion.div>
+        )}
 
       </div>
     </div>

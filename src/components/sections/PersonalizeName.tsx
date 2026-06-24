@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, Dices, Heart, Loader2, Sparkles, User, Smile } from "lucide-react";
+import { ArrowRight, ArrowLeft, Dices, Heart, Loader2, Sparkles, User, Smile } from "lucide-react";
 import Image from "next/image";
 
 // Nickname Generator Algorithm
@@ -63,7 +63,7 @@ function generateNicknames(name: string): string[] {
   return Array.from(variations).filter(v => v.toLowerCase() !== lowerName).slice(0, 4);
 }
 
-export default function PersonalizeName({ onNextSection }: { onNextSection: () => void }) {
+export default function PersonalizeName({ onBack, onNextSection }: { onBack?: () => void, onNextSection: () => void }) {
   const [name, setName] = useState("");
   const [phase, setPhase] = useState<"input" | "thinking" | "options" | "done">("input");
   const [nicknames, setNicknames] = useState<string[]>([]);
@@ -104,6 +104,20 @@ export default function PersonalizeName({ onNextSection }: { onNextSection: () =
 
   return (
     <section className="relative min-h-[calc(100vh-80px)] w-full flex flex-col md:flex-row items-start justify-center p-4 overflow-hidden pt-10 sm:pt-20">
+      
+      {/* ── Toolbar Back Arrow ── */}
+      {onBack && (
+        <div className="absolute top-4 left-4 md:top-8 md:left-8 z-50">
+          <button
+            onClick={onBack}
+            className="flex items-center space-x-2 text-sm font-semibold text-[#1c0b49]/80 hover:text-[#5b3cc4] transition-colors cursor-pointer bg-white/50 backdrop-blur-md px-4 py-2 rounded-full shadow-sm"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back</span>
+          </button>
+        </div>
+      )}
+
       <div className="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-8 md:gap-16 items-start relative z-10">
         
         {/* Left Column: Ardy Character */}

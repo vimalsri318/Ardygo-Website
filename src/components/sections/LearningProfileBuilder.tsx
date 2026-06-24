@@ -84,28 +84,7 @@ export default function LearningProfileBuilder({ onBack, onNextSection }: Learni
   return (
     <div className="w-full flex-1 flex flex-col justify-start relative overflow-y-auto px-4 md:px-8 lg:px-12 py-4 z-20 min-h-screen bg-[#f7f4ff]">
       
-      {/* ── Navbar Header ──────────────────────────────────────────────────── */}
-      <header className="w-full max-w-[1240px] mx-auto flex items-center justify-between py-4 border-b border-violet-100/50 mb-8 z-30">
-        <div className="flex items-center space-x-2 cursor-pointer">
-          <img src="/ardy/logo_icon.png" alt="Ardar Logo" className="w-6.5 h-6.5 object-contain" onError={(e) => {
-            (e.target as HTMLImageElement).src = "/ardy/Ardy_section2_step1.png";
-          }} />
-          <span className="font-display font-extrabold text-[21px] text-[#1c0b49] tracking-tight">Ardar</span>
-        </div>
 
-        <nav className="hidden md:flex items-center space-x-8 text-sm font-semibold text-[#1c0b49]/70">
-          <span className="hover:text-[#5b3cc4] cursor-pointer transition-colors">How It Works</span>
-          <span className="hover:text-[#5b3cc4] cursor-pointer transition-colors">Features</span>
-          <span className="hover:text-[#5b3cc4] cursor-pointer transition-colors">Ardy's Growth</span>
-          <span className="hover:text-[#5b3cc4] cursor-pointer transition-colors">Vision</span>
-          <span className="hover:text-[#5b3cc4] cursor-pointer transition-colors">Roadmap</span>
-        </nav>
-
-        <button className="bg-[#5b3cc4] hover:bg-[#4d30ab] text-white text-xs font-bold px-5 py-2.5 rounded-full flex items-center space-x-1.5 shadow-sm transition-all hover:scale-103 group cursor-pointer">
-          <span>Join Early Access</span>
-          <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-        </button>
-      </header>
 
       {/* ── Toolbar Back Arrow ────────────────────────────────────────────── */}
       <div className="w-full max-w-[1240px] mx-auto flex items-center py-1 mb-2 z-30">
@@ -533,7 +512,7 @@ export default function LearningProfileBuilder({ onBack, onNextSection }: Learni
                 className="bg-[#5b3cc4] hover:bg-[#4d30ab] text-white text-sm font-bold px-8 py-3 rounded-full shadow-md flex items-center space-x-2 group cursor-pointer transition-all hover:scale-105"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>See How Ardy Adapts to You</span>
+                <span>See Your Future</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </button>
             </motion.div>
