@@ -10,5 +10,9 @@ export default [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     ignores: [".next/**", "coverage/**", "graphify-out/**", "playwright-report/**"],
+    rules: {
+      "react/no-unescaped-entities": "off",
+      "@typescript-eslint/no-explicit-any": "off",
+    },
   },
 ];

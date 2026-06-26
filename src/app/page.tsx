@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import LandingHero from "@/components/sections/LandingHero";
+﻿import type { Metadata } from "next";
+import LandingHero from "@/sections/01_LandingHero";
 
 export const metadata: Metadata = {
   title: "Ardygo — AI Accountability Companion",
@@ -13,4 +13,3 @@ export default function HomePage() {
     </main>
   );
 }
-
