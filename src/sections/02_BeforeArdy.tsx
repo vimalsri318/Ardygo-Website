@@ -194,46 +194,144 @@ export default function BeforeArdy() {
       description: "Back-to-back meetings, time blocks, and surprises — no space left for your tasks.",
       centered: false,
       visual: (
-        <div className="w-full h-full bg-transparent flex items-center justify-center p-4">
-          {/* Calendar App Mockup */}
-          <div className="w-full max-w-[400px] bg-white border border-gray-200 rounded-2xl shadow-lg p-5 flex flex-col gap-3.5 font-sans">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
-              <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-gray-500" />
-                <span className="text-xs font-bold text-gray-800">Monday Agenda</span>
+        <div className="w-full h-full bg-transparent flex items-center justify-center p-2 sm:p-4 overflow-hidden relative">
+          
+          {/* Stage 4: The Chaos (Overwhelming List) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 4.1, ease: "backOut" }}
+            viewport={{ once: true, margin: "-10%" }}
+            className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none"
+          >
+            {/* Chaos Element 1: Torn Notebook Paper */}
+            <motion.div 
+              initial={{ y: 50, rotate: 0 }}
+              whileInView={{ y: -60, x: -40, rotate: -10 }}
+              transition={{ duration: 0.6, delay: 4.1, ease: "easeOut" }}
+              className="absolute w-52 p-4 pt-6 bg-white shadow-2xl font-caveat text-2xl text-blue-900 border border-gray-200 border-l-4 border-l-red-400"
+              style={{ backgroundImage: 'linear-gradient(transparent 90%, #bfdbfe 90%)', backgroundSize: '100% 24px' }}
+            >
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-full h-4 bg-white/50 border-t border-dashed border-gray-300" style={{ clipPath: 'polygon(0% 100%, 5% 0%, 15% 100%, 25% 0%, 35% 100%, 45% 0%, 55% 100%, 65% 0%, 75% 100%, 85% 0%, 95% 100%, 100% 0%)' }} />
+              URGENT: Submit Report!!
+            </motion.div>
+
+            {/* Chaos Element 2: Digital Notification */}
+            <motion.div 
+              initial={{ y: 50, rotate: 0 }}
+              whileInView={{ y: 80, x: 50, rotate: 5 }}
+              transition={{ duration: 0.6, delay: 4.2, ease: "easeOut" }}
+              className="absolute w-56 p-3 bg-black/80 backdrop-blur-md rounded-2xl shadow-2xl font-sans text-sm text-white flex gap-3 items-start border border-gray-700"
+            >
+              <div className="w-8 h-8 rounded-lg bg-red-500 flex items-center justify-center shrink-0 mt-0.5">
+                <Calendar className="w-5 h-5 text-white" />
               </div>
-              <span className="text-[11px] text-[#3B82F6] font-semibold">Today</span>
+              <div className="flex flex-col">
+                <span className="font-bold text-white">Call Doctor</span>
+                <span className="text-gray-300 text-xs">Overdue since Monday</span>
+              </div>
+            </motion.div>
+
+            {/* Chaos Element 3: Red Rubber Stamp */}
+            <motion.div 
+              initial={{ scale: 0, opacity: 0 }}
+              whileInView={{ scale: 1, rotate: -15, opacity: 0.9 }}
+              transition={{ duration: 0.3, delay: 4.4, type: "spring", stiffness: 200 }}
+              className="absolute pointer-events-none z-40 border-4 border-red-600 text-red-600 rounded-lg px-4 py-1 uppercase font-bold text-4xl tracking-widest shadow-sm mix-blend-multiply"
+              style={{ textShadow: '1px 1px 0px rgba(220, 38, 38, 0.5)' }}
+            >
+              OVERDUE!
+            </motion.div>
+          </motion.div>
+
+          {/* Stages 1-3: The Physical Calendar Grid */}
+          <motion.div 
+            initial={{ scale: 1, opacity: 1, y: 0 }}
+            whileInView={{ 
+              scale: [1, 1, 5.5], 
+              opacity: [1, 1, 0],
+              y: [0, 0, 0]
+            }} 
+            transition={{ 
+              duration: 4.5, 
+              times: [0, 0.6, 1], // Wait 2.7s (60%), then zoom for 1.8s
+              ease: "easeInOut",
+              delay: 0.4 // Give user time to see it when scrolling
+            }}
+            viewport={{ once: true, margin: "-10%" }}
+            className="w-full max-w-[420px] bg-white border border-gray-300 shadow-xl flex flex-col font-sans z-10"
+            style={{ transformOrigin: '71% 60%' }} // Target Day 17 (Column 5, Row 3)
+          >
+            {/* Calendar Header (Wire binding effect) */}
+            <div className="h-4 w-full bg-gray-100 flex justify-evenly items-center border-b border-gray-300">
+               {Array.from({length: 12}).map((_, i) => (
+                 <div key={i} className="w-1.5 h-4 bg-gray-800 rounded-full shadow-inner translate-y-[-2px]" />
+               ))}
             </div>
 
-            <div className="flex flex-col gap-2.5 max-h-[220px] overflow-y-auto no-scrollbar">
-              {/* Event 1 */}
-              <div className="bg-[#FEE2E2] border-l-4 border-[#EF4444] p-2.5 rounded-r-lg flex flex-col gap-0.5">
-                <span className="font-bold text-[#991B1B] text-[11px] sm:text-xs">Sprint Sync Session</span>
-                <div className="flex items-center gap-1 text-[#B91C1C] text-[9px] sm:text-[10px] font-medium">
-                  <Clock className="w-3 h-3" />
-                  <span>9:00 AM - 10:30 AM</span>
-                </div>
-              </div>
-
-              {/* Event 2 */}
-              <div className="bg-[#DBEAFE] border-l-4 border-[#3B82F6] p-2.5 rounded-r-lg flex flex-col gap-0.5">
-                <span className="font-bold text-[#1E3A8A] text-[11px] sm:text-xs">Client Onboarding Call</span>
-                <div className="flex items-center gap-1 text-[#1D4ED8] text-[9px] sm:text-[10px] font-medium">
-                  <Clock className="w-3 h-3" />
-                  <span>11:00 AM - 12:00 PM</span>
-                </div>
-              </div>
-
-              {/* Event 3 */}
-              <div className="bg-[#D1FAE5] border-l-4 border-[#10B981] p-2.5 rounded-r-lg flex flex-col gap-0.5">
-                <span className="font-bold text-[#065F46] text-[11px] sm:text-xs">Lunch & Strategy Chat</span>
-                <div className="flex items-center gap-1 text-[#047857] text-[9px] sm:text-[10px] font-medium">
-                  <Clock className="w-3 h-3" />
-                  <span>12:30 PM - 1:30 PM</span>
-                </div>
-              </div>
+            <div className="flex justify-between items-end px-4 py-3 border-b-2 border-red-500">
+              <span className="text-2xl font-bold text-gray-800 tracking-tight lowercase">novembre 2025</span>
             </div>
-          </div>
+
+            {/* Days header */}
+            <div className="grid grid-cols-7 border-b border-gray-200">
+              {['Dl','Dt','Dc','Dj','Dv','Ds','Dg'].map(d => (
+                <div key={d} className="text-[10px] font-semibold text-gray-500 text-center py-1 border-r border-gray-200 last:border-0">{d}</div>
+              ))}
+            </div>
+
+            {/* Calendar Grid */}
+            <div className="grid grid-cols-7 grid-rows-5 bg-gray-200 gap-[1px]">
+              {Array.from({length: 35}).map((_, i) => {
+                const day = i - 1; // starts from Wed (Day 1 is Wed)
+                const isCurrentMonth = day > 0 && day <= 30;
+                
+                return (
+                  <div key={i} className="bg-white min-h-[50px] p-1 relative flex flex-col overflow-hidden">
+                    <span className={`text-[11px] font-medium ${isCurrentMonth ? 'text-gray-800' : 'text-gray-300'}`}>
+                      {isCurrentMonth ? day : (day <= 0 ? 31 + day : day - 30)}
+                    </span>
+                    
+                    {/* Stage 1: Fast filling (Days 1-12 get crossed out) */}
+                    {isCurrentMonth && day <= 12 && (
+                       <motion.svg className="absolute inset-0 w-full h-full text-gray-400 stroke-1" viewBox="0 0 100 100" preserveAspectRatio="none">
+                         <motion.path d="M 15 20 L 85 85" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ delay: 0.4 + (day * 0.1), duration: 0.2 }} stroke="currentColor" fill="none" />
+                         <motion.path d="M 85 20 L 15 85" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ delay: 0.4 + (day * 0.1) + 0.1, duration: 0.2 }} stroke="currentColor" fill="none" />
+                       </motion.svg>
+                    )}
+                    
+                    {/* Scribbles filling upcoming days */}
+                    {day === 13 && (
+                      <motion.svg className="absolute inset-0 w-full h-full text-red-500 stroke-[1.5]" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <motion.circle cx="50" cy="50" r="40" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} transition={{ delay: 1.5, duration: 0.6 }} stroke="currentColor" fill="none" />
+                      </motion.svg>
+                    )}
+
+                    {day === 14 && (
+                      <motion.span initial={{opacity:0, scale: 2}} whileInView={{opacity:1, scale: 1}} transition={{delay: 1.8}} className="absolute inset-0 flex items-center justify-center font-caveat text-blue-600 font-bold text-[14px] leading-none rotate-[-15deg] mt-3">TRAMIT!</motion.span>
+                    )}
+
+                    {day === 15 && (
+                      <motion.span initial={{opacity:0, scale: 2}} whileInView={{opacity:1, scale: 1}} transition={{delay: 2.1}} className="absolute inset-0 flex items-center justify-center font-caveat text-red-600 font-bold text-[16px] leading-none rotate-[10deg] mt-3">STUDY</motion.span>
+                    )}
+                    
+                    {day === 16 && (
+                      <motion.span initial={{opacity:0, scale: 2}} whileInView={{opacity:1, scale: 1}} transition={{delay: 2.3}} className="absolute inset-0 flex items-center justify-center font-caveat text-red-600 font-bold text-[16px] leading-none rotate-[-5deg] mt-3">STUDY</motion.span>
+                    )}
+
+                    {/* The Target Zoom Day */}
+                    {day === 17 && (
+                      <motion.div initial={{opacity:0}} whileInView={{opacity:1}} transition={{delay: 2.5}} className="absolute inset-0 flex flex-col items-center justify-center font-caveat text-red-700 font-bold text-[14px] leading-tight rotate-[-5deg] bg-red-50/50 mt-2">
+                        <span>LATE!!</span>
+                        <div className="w-full border-t-2 border-red-600 my-0.5" />
+                        <span className="text-blue-700 text-[10px]">Apuntes</span>
+                      </motion.div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </motion.div>
         </div>
       )
     },
