@@ -5,7 +5,7 @@ import { Sparkles } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen w-full bg-bg-light flex flex-col items-center justify-between overflow-hidden pt-12 md:pt-16 pb-0 px-6 md:px-12 z-20">
+    <section className="relative min-h-screen w-full bg-white flex flex-col items-center justify-between overflow-hidden pt-12 md:pt-16 pb-0 px-6 md:px-12 z-20">
       {/* ── Background Subtle Glow ── */}
       <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#6D4AFF]/5 rounded-full blur-[120px] pointer-events-none -z-10" />
 
@@ -59,7 +59,7 @@ export default function Hero() {
       </div>
 
       {/* ── Soft bottom gradient fade and blur overlay to hide flat cut-off ── */}
-      <div className="absolute bottom-0 left-0 right-0 h-[60px] sm:h-[90px] bg-gradient-to-t from-[#F5F5F7] via-[#F5F5F7]/80 to-transparent pointer-events-none z-30" />
+      <div className="absolute bottom-0 left-0 right-0 h-[60px] sm:h-[90px] bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none z-30" />
     </section>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Send, StickyNote, Calendar, Clock } from "lucide-react";
+import { Send, StickyNote, Calendar, Clock, ArrowLeft, MoreVertical, Smile, Paperclip, Camera, Mic, CheckCheck, Heart } from "lucide-react";
 
 export default function BeforeArdy() {
   const cards = [
@@ -15,44 +15,38 @@ export default function BeforeArdy() {
       centered: false,
       visual: (
         <div className="w-full h-full bg-transparent flex items-center justify-center p-4">
-          {/* Sleek Mobile Phone Bezel */}
-          <div className="w-[260px] h-[370px] border-4 border-[#111111] rounded-[28px] overflow-hidden bg-white shadow-xl flex flex-col relative">
-            {/* Speaker / Camera Notch */}
-            <div className="absolute top-1 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-[#111111] rounded-full z-30" />
+          <motion.div 
+            initial={{ scale: 0.9, y: 0 }}
+            whileInView={{ 
+              scale: [0.9, 1.35, 1.35, 0.9], 
+              y: [0, -240, 180, 0] 
+            }}
+            viewport={{ once: true, margin: "-15%" }}
+            transition={{ 
+              duration: 4.5, 
+              times: [0, 0.15, 0.85, 1], 
+              ease: ["easeOut", "easeInOut", "easeOut"],
+              delay: 0.2
+            }}
+            className="relative w-[280px] sm:w-[320px] h-[580px] sm:h-[650px] origin-center flex items-center justify-center shrink-0"
+          >
+            {/* The iPhone Frame Image (Overlay) */}
+            <img 
+              src="/assets/iphone-frame.png" 
+              alt="iPhone Frame" 
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none z-50 drop-shadow-2xl" 
+            />
             
-            {/* WhatsApp Header */}
-            <div className="bg-[#075E54] text-white pt-6 pb-2.5 px-4.5 flex items-center gap-2.5 z-20">
-              <div className="w-7.5 h-7.5 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-bold">
-                SC
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xs font-bold leading-tight">Self Chat (You)</span>
-                <span className="text-[8px] text-[#A5D6A7] leading-none">Online</span>
-              </div>
+            {/* The Screen Content */}
+            <div className="absolute top-[4.8%] bottom-[4.8%] left-[7.2%] right-[7.2%] rounded-[54px] overflow-hidden bg-[#0b141a] flex flex-col z-10">
+              {/* The User's Image Content */}
+              <img 
+                src="/assets/image.png" 
+                alt="WhatsApp Chat Screenshot" 
+                className="w-full h-full object-contain py-2"
+              />
             </div>
-
-            {/* Chat Messages Feed */}
-            <div className="flex-1 bg-[#efeae2] p-3 flex flex-col justify-end gap-2.5 overflow-hidden">
-              <div className="bg-[#DCF8C6] text-[#111111] p-2.5 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.08)] text-[11px] max-w-[85%] self-end leading-normal relative">
-                Remember to buy groceries and mail the tax papers
-                <span className="block text-[8px] text-right text-gray-500/70 mt-1">10:15 AM</span>
-              </div>
-              <div className="bg-[#DCF8C6] text-[#111111] p-2.5 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.08)] text-[11px] max-w-[85%] self-end leading-normal relative">
-                Finish portfolio design tomorrow!
-                <span className="block text-[8px] text-right text-gray-500/70 mt-1">10:17 AM</span>
-              </div>
-            </div>
-
-            {/* Chat Input Bar */}
-            <div className="p-3 bg-white flex items-center gap-1.5 border-t border-gray-100">
-              <div className="flex-1 bg-[#F0F2F5] text-xs text-gray-400 px-3 py-1.5 rounded-full">
-                Type a message...
-              </div>
-              <div className="bg-[#00a884] p-2 rounded-full text-white shrink-0">
-                <Send className="w-3 h-3" />
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
       )
     },
