@@ -436,56 +436,53 @@ export default function BeforeArdy() {
       )
     },
     {
-      title: (
-        <>
-          <span className="text-[#8B5CF6]">Too many apps.</span> Still not enough.
-        </>
-      ),
-      description: "Tasks are scattered everywhere. Clarity is nowhere.",
+      title: null,
+      description: null,
       centered: true,
       visual: (
         <div className="w-full h-full bg-transparent relative overflow-hidden flex items-center justify-center p-6">
-          {/* Radial Purple Glow */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(109,74,255,0.06)_0%,transparent_70%)] pointer-events-none" />
-          
-          <div className="relative w-full max-w-[490px] h-[220px] flex items-center justify-center z-10">
-            {/* Center Circle */}
-            <div className="w-20 h-20 rounded-full bg-white border-2 border-dashed border-[#6D4AFF] shadow-lg flex flex-col items-center justify-center z-20">
-              <span className="text-[11px] font-bold text-[#6D4AFF] uppercase tracking-wide">Tasks</span>
-            </div>
+          {/* Floating Apps Array - Spread out further */}
+          {[
+            { src: "/assets/app-icons/notion.png", top: "15%", left: "12%", delay: 0, duration: 4.2 }, 
+            { src: "/assets/app-icons/togoist.png", top: "12%", left: "30%", delay: 0.5, duration: 3.5 }, 
+            { src: "/assets/app-icons/trillo.png", top: "14%", left: "55%", delay: 1.2, duration: 4.8 }, 
+            { src: "/assets/app-icons/asana.png", top: "18%", left: "75%", delay: 0.8, duration: 3.8 }, 
+            { src: "/assets/app-icons/google-calander.png", top: "35%", left: "85%", delay: 1.5, duration: 4.5 }, 
+            { src: "/assets/app-icons/slack.png", top: "45%", left: "8%", delay: 2.1, duration: 3.9 }, 
+            { src: "/assets/app-icons/miro.png", top: "70%", left: "15%", delay: 0.3, duration: 4.1 }, 
+            { src: "/assets/app-icons/evernote.png", top: "70%", left: "85%", delay: 1.7, duration: 3.7 }, 
+            { src: "/assets/app-icons/linear.png", top: "80%", left: "50%", delay: 0.9, duration: 4.3 }, 
+          ].map((app, i) => (
+            <motion.div
+              key={i}
+              initial={{ y: 0, rotate: 0 }}
+              animate={{ 
+                y: [0, -15, 0], 
+                rotate: [0, 6, -6, 0] 
+              }}
+              transition={{
+                duration: app.duration,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut",
+                delay: app.delay
+              }}
+              className="absolute w-12 h-12 md:w-16 md:h-16 flex items-center justify-center"
+              style={{ top: app.top, left: app.left }}
+            >
+              <img src={app.src} alt="App icon" className="w-full h-full object-contain drop-shadow-xl hover:scale-110 transition-transform duration-300" />
+            </motion.div>
+          ))}
 
-            {/* Floating App Logos (Scattered around center) */}
-            <div className="absolute w-full h-full pointer-events-none">
-              {/* Trello Box (Top Left) */}
-              <div className="absolute top-4 left-8 bg-white border border-gray-200 rounded-xl p-2.5 flex items-center gap-2 shadow-md w-[84px]">
-                <div className="w-6 h-6 rounded bg-blue-500 flex items-center justify-center text-[10px] font-bold text-white font-sans">T</div>
-                <span className="text-[10px] font-bold text-gray-700">Trello</span>
-              </div>
-
-              {/* Notion Box (Top Right) */}
-              <div className="absolute top-4 right-8 bg-white border border-gray-200 rounded-xl p-2.5 flex items-center gap-2 shadow-md w-[84px]">
-                <div className="w-6 h-6 rounded bg-black flex items-center justify-center text-[10px] font-bold text-white font-sans">N</div>
-                <span className="text-[10px] font-bold text-gray-700">Notion</span>
-              </div>
-
-              {/* Apple Notes Box (Bottom Left) */}
-              <div className="absolute bottom-4 left-6 bg-white border border-gray-200 rounded-xl p-2.5 flex items-center gap-2 shadow-md w-[88px]">
-                <div className="w-6 h-6 rounded bg-amber-400 flex items-center justify-center text-[10px] font-bold text-white font-sans">✍️</div>
-                <span className="text-[10px] font-bold text-gray-700">Notes</span>
-              </div>
-
-              {/* Slack Box (Bottom Right) */}
-              <div className="absolute bottom-4 right-6 bg-white border border-gray-200 rounded-xl p-2.5 flex items-center gap-2 shadow-md w-[84px]">
-                <div className="w-6 h-6 rounded bg-purple-600 flex items-center justify-center text-[10px] font-bold text-white font-sans">S</div>
-                <span className="text-[10px] font-bold text-gray-700">Slack</span>
-              </div>
-
-              {/* Calendar Box (Top Center) */}
-              <div className="absolute top-[-14px] left-1/2 -translate-x-1/2 bg-white border border-gray-200 rounded-xl p-2.5 flex items-center gap-2 shadow-md w-[94px]">
-                <div className="w-6 h-6 rounded bg-red-500 flex items-center justify-center text-[10px] font-bold text-white font-sans">31</div>
-                <span className="text-[10px] font-bold text-gray-700">Calendar</span>
-              </div>
-            </div>
+          {/* Central Typography overlay - Inheriting global card styles */}
+          <div className="relative z-10 flex flex-col items-center text-center pointer-events-none w-full px-4">
+            <h3 className="ardy-card-title">
+              <span className="text-[#8B5CF6]">Too many apps.</span><br />
+              Still not enough.
+            </h3>
+            <p className="ardy-card-description mt-4">
+              Tasks are scattered everywhere.<br />Clarity is nowhere.
+            </p>
           </div>
         </div>
       )
