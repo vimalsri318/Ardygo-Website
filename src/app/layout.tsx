@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Outfit, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit, Inter, Plus_Jakarta_Sans, Caveat } from "next/font/google";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -21,6 +21,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Ardygo — AI Accountability Companion",
@@ -32,10 +38,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${inter.variable} ${plusJakartaSans.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang="en">
+      <body className={`${outfit.variable} ${inter.variable} ${plusJakartaSans.variable} ${caveat.variable} font-sans antialiased text-[#111111] bg-white`}>
+        {children}
+      </body>
     </html>
   );
 }
-
-

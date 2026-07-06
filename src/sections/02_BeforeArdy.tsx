@@ -59,41 +59,128 @@ export default function BeforeArdy() {
       description: "Ideas, reminders, tasks scattered across notes that you forget to check.",
       centered: true,
       visual: (
-        <div className="w-full h-full bg-transparent relative overflow-hidden flex items-center justify-center p-6">
-          {/* Subtle Dot Pattern */}
-          <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1.5px,transparent_1.5px)] [background-size:16px_16px] opacity-60" />
-          
-          <div className="relative w-full max-w-[620px] flex items-center justify-center gap-6 md:gap-8 z-10">
-            {/* Yellow Sticky Note */}
+        <div className="w-full h-full bg-transparent relative flex items-center justify-center p-6">
+          <div className="relative w-full h-full flex items-center justify-center z-10">
+            
+            {/* Note 5 (Purple) */}
             <motion.div
-              whileHover={{ rotate: 0, scale: 1.05, y: -5 }}
-              className="w-32 h-32 sm:w-44 sm:h-44 bg-[#FEF08A] border border-[#FDE047] p-4 sm:p-5.5 shadow-md rotate-[-4deg] flex flex-col justify-between text-xs sm:text-sm text-[#5c4000] shrink-0"
+              initial={{ scale: 0, opacity: 0, x: 0, y: 0, rotate: 0 }}
+              whileInView={{ scale: 1, opacity: 1, x: -160, y: 60, rotate: -22 }}
+              transition={{ duration: 0.6, delay: 3.1, ease: "easeOut" }}
+              className="absolute w-28 h-28 sm:w-36 sm:h-36 flex flex-col justify-between text-[#3b0764] text-lg sm:text-xl"
+              style={{ fontFamily: 'var(--font-caveat)', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}
             >
-              {/* Top fold line */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#FDE047]/60" />
-              <span className="font-semibold leading-relaxed">Update resume by Friday!</span>
-              <StickyNote className="w-4 h-4 sm:w-5 sm:h-5 self-end text-[#b37d00]/40" />
+              <div className="absolute inset-0 bg-[#E9D5FF]" style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 1.25rem), calc(100% - 1.25rem) 100%, 0 100%)' }} />
+              <div className="absolute bottom-0 right-0 w-5 h-5 bg-[#D8B4FE] shadow-[-2px_-2px_4px_rgba(0,0,0,0.1)]" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} />
+              <div className="relative z-20 p-3 leading-tight">Send invoice</div>
             </motion.div>
 
-            {/* Blue Sticky Note */}
+            {/* Note 6 (Orange) */}
             <motion.div
-              whileHover={{ rotate: 0, scale: 1.05, y: -5 }}
-              className="w-32 h-32 sm:w-44 sm:h-44 bg-[#DBEAFE] border border-[#BFDBFE] p-4 sm:p-5.5 shadow-md rotate-[6deg] flex flex-col justify-between text-xs sm:text-sm text-[#002b5c] shrink-0"
+              initial={{ scale: 0, opacity: 0, x: 0, y: 0, rotate: 0 }}
+              whileInView={{ scale: 1, opacity: 1, x: 160, y: 80, rotate: 25 }}
+              transition={{ duration: 0.6, delay: 3.2, ease: "easeOut" }}
+              className="absolute w-28 h-28 sm:w-36 sm:h-36 flex flex-col justify-between text-[#7c2d12] text-lg sm:text-xl hidden sm:flex"
+              style={{ fontFamily: 'var(--font-caveat)', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#BFDBFE]/60" />
-              <span className="font-semibold leading-relaxed">Call Mom at 5pm</span>
-              <StickyNote className="w-4 h-4 sm:w-5 sm:h-5 self-end text-[#005cb3]/40" />
+              <div className="absolute inset-0 bg-[#FFEDD5]" style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 1.25rem), calc(100% - 1.25rem) 100%, 0 100%)' }} />
+              <div className="absolute bottom-0 right-0 w-5 h-5 bg-[#FDBA74] shadow-[-2px_-2px_4px_rgba(0,0,0,0.1)]" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} />
+              <div className="relative z-20 p-3 leading-tight">Gym at 7AM</div>
             </motion.div>
 
-            {/* Pink Sticky Note */}
+            {/* Note 2 (Blue) */}
             <motion.div
-              whileHover={{ rotate: 0, scale: 1.05, y: -5 }}
-              className="w-32 h-32 sm:w-44 sm:h-44 bg-[#FCE7F3] border border-[#FBCFE8] p-4 sm:p-5.5 shadow-md rotate-[-2deg] flex flex-col justify-between text-xs sm:text-sm text-[#5c003a] shrink-0 hidden sm:flex"
+              initial={{ scale: 0, opacity: 0, x: 0, y: 0, rotate: 0 }}
+              whileInView={{ scale: 1, opacity: 1, x: -110, y: -50, rotate: -12 }}
+              transition={{ duration: 0.6, delay: 2.8, ease: "easeOut" }}
+              className="absolute w-32 h-32 sm:w-40 sm:h-40 flex flex-col justify-between text-[#002b5c] text-xl sm:text-2xl"
+              style={{ fontFamily: 'var(--font-caveat)', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#FBCFE8]/60" />
-              <span className="font-semibold leading-relaxed">Buy groceries & milk</span>
-              <StickyNote className="w-4.5 h-4.5 sm:w-5.5 sm:h-5.5 self-end text-[#b30071]/40" />
+              <div className="absolute inset-0 bg-[#DBEAFE]" style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 1.5rem), calc(100% - 1.5rem) 100%, 0 100%)' }} />
+              <div className="absolute bottom-0 right-0 w-6 h-6 bg-[#BFDBFE] shadow-[-2px_-2px_4px_rgba(0,0,0,0.1)]" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} />
+              <div className="relative z-20 p-4 leading-tight">Call Mom at 5pm</div>
             </motion.div>
+
+            {/* Note 3 (Pink) */}
+            <motion.div
+              initial={{ scale: 0, opacity: 0, x: 0, y: 0, rotate: 0 }}
+              whileInView={{ scale: 1, opacity: 1, x: 120, y: -10, rotate: 8 }}
+              transition={{ duration: 0.6, delay: 2.9, ease: "easeOut" }}
+              className="absolute w-32 h-32 sm:w-40 sm:h-40 flex flex-col justify-between text-[#5c003a] text-xl sm:text-2xl hidden sm:flex"
+              style={{ fontFamily: 'var(--font-caveat)', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}
+            >
+              <div className="absolute inset-0 bg-[#FCE7F3]" style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 1.5rem), calc(100% - 1.5rem) 100%, 0 100%)' }} />
+              <div className="absolute bottom-0 right-0 w-6 h-6 bg-[#FBCFE8] shadow-[-2px_-2px_4px_rgba(0,0,0,0.1)]" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} />
+              <div className="relative z-20 p-4 leading-tight">Buy groceries & milk</div>
+            </motion.div>
+
+            {/* Note 4 (Green) */}
+            <motion.div
+              initial={{ scale: 0, opacity: 0, x: 0, y: 0, rotate: 0 }}
+              whileInView={{ scale: 1, opacity: 1, x: -40, y: 100, rotate: 15 }}
+              transition={{ duration: 0.6, delay: 3.0, ease: "easeOut" }}
+              className="absolute w-32 h-32 sm:w-40 sm:h-40 flex flex-col justify-between text-[#064e3b] text-xl sm:text-2xl"
+              style={{ fontFamily: 'var(--font-caveat)', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.1))' }}
+            >
+              <div className="absolute inset-0 bg-[#D1FAE5]" style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 1.5rem), calc(100% - 1.5rem) 100%, 0 100%)' }} />
+              <div className="absolute bottom-0 right-0 w-6 h-6 bg-[#A7F3D0] shadow-[-2px_-2px_4px_rgba(0,0,0,0.1)]" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} />
+              <div className="relative z-20 p-4 leading-tight">Pay electricity bill</div>
+            </motion.div>
+
+            {/* Main Yellow Sticky Note */}
+            <motion.div
+              initial={{ scale: 1.5, rotate: -2, zIndex: 20 }}
+              whileInView={{ scale: 1, rotate: -6, zIndex: 20 }}
+              viewport={{ once: true, margin: "-10%" }}
+              transition={{ duration: 0.6, delay: 3.4, ease: "easeInOut" }}
+              className="absolute w-48 h-48 sm:w-56 sm:h-56 flex flex-col justify-between text-[#5c4000] text-xl sm:text-2xl font-bold"
+              style={{ fontFamily: 'var(--font-caveat)', filter: 'drop-shadow(0 10px 15px rgba(0,0,0,0.15))' }}
+            >
+              <div className="absolute inset-0 bg-[#FDE047]" style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%)' }} />
+              <div className="absolute bottom-0 right-0 w-8 h-8 bg-[#E3C53B] shadow-[-2px_-2px_4px_rgba(0,0,0,0.15)]" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} />
+              
+              {/* Typing Animation for Handwriting */}
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={{
+                  visible: { transition: { staggerChildren: 0.04, delayChildren: 0.6 } }
+                }}
+                className="relative z-20 p-5 sm:p-6 whitespace-pre-wrap leading-tight"
+              >
+                <span className="line-through text-black/40 decoration-black/60 decoration-2">
+                  {"Call David\n".split("").map((char, i) => (
+                    <motion.span key={`strike1-${i}`} variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}>
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
+                
+                {"Update Resume!\n\n".split("").map((char, i) => (
+                  <motion.span key={`line1-${i}`} variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}>
+                    {char}
+                  </motion.span>
+                ))}
+                
+                <span className="line-through text-black/40 decoration-black/60 decoration-2 text-lg sm:text-xl">
+                  {"Pay taxes".split("").map((char, i) => (
+                    <motion.span key={`strike2-${i}`} variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}>
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
+                
+                <span className="font-normal text-lg sm:text-xl block mt-1">
+                  {"Buy groceries & milk".split("").map((char, i) => (
+                    <motion.span key={`line2-${i}`} variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}>
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
+              </motion.div>
+            </motion.div>
+
           </div>
         </div>
       )
