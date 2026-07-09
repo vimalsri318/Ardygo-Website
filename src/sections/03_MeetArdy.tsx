@@ -1,118 +1,70 @@
-"use client";
+'use client';
 
-import { motion } from "motion/react";
-import { Sparkles, Heart, Bell, CheckCircle2 } from "lucide-react";
+import { motion } from 'motion/react';
+import { Sparkles } from 'lucide-react';
 
 export default function MeetArdy() {
   return (
-    <section className="relative w-full bg-bg-light py-32 px-6 md:px-12 flex flex-col items-center justify-start overflow-hidden z-20">
-      
-      {/* ── Background Soft Accent Glow ── */}
-      <div className="absolute top-[30%] left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#6D4AFF]/5 rounded-full blur-[100px] pointer-events-none -z-10" />
+    <section className="relative w-full py-24 md:py-32 bg-gradient-to-b from-white to-gray-100 flex items-center justify-center overflow-hidden">
+      {/* Background ambient glows (optional) */}
+      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-200/40 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="max-w-[1280px] w-full flex flex-col items-center text-center">
-        
-        {/* Eyebrow */}
-        <motion.span
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-sm font-bold text-[#6D4AFF] tracking-wider uppercase mb-3"
-        >
-          Meet Ardy
-        </motion.span>
-
-        {/* Section Headline */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-          className="font-display font-bold text-[44px] md:text-[72px] leading-[1.02] tracking-[-0.03em] text-[#111111] max-w-[800px] mb-6"
-        >
-          Not another reminder.<br />
-          <span className="text-[#6D4AFF]">Someone who follows through.</span>
-        </motion.h2>
-
-        {/* Short Editorial Copy */}
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
-          className="text-base md:text-lg text-[#6B7280] font-medium leading-relaxed max-w-[560px] mb-12"
-        >
-          Ardy isn't just a list. Ardy learns your habits, watches your commitments, and nudges you at the exact moment you need it.
-        </motion.p>
-
-        {/* Mascot Center Stage with Floating Cards */}
-        <div className="relative w-full max-w-[760px] h-[480px] md:h-[620px] flex items-center justify-center">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-12 md:gap-24">
           
-          {/* Mascot Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 100, damping: 18, delay: 0.2 }}
-            className="w-[260px] sm:w-[380px] md:w-[480px] h-auto relative z-10"
-          >
-            <img
-              src="/assets/01_hero/ardy-main.png"
-              alt="Ardy the AI Companion"
-              className="w-full h-auto object-contain drop-shadow-[0_24px_48px_rgba(109,74,255,0.18)]"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "/assets/00_shared/ardy-happy.png";
-              }}
+        {/* Left Side: Ardy Image */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="w-full md:w-1/2 flex justify-center items-center"
+        >
+          <div className="relative w-full max-w-[500px] aspect-square">
+            <img 
+              src="/assets/00_shared/ardy-happy.png" 
+              alt="Ardy the AI Companion" 
+              className="w-full h-full object-contain drop-shadow-xl"
             />
-          </motion.div>
+          </div>
+        </motion.div>
 
-          {/* Floating Card 1: Follow-up enabled */}
-          <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-[18%] left-[2%] sm:left-[8%] bg-white border border-[#ECECEC] rounded-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.03)] flex items-center gap-3 z-20 select-none"
+        {/* Right Side: Content */}
+        <div className="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left gap-6">
+          
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-50 text-purple-600 font-medium text-sm mb-2"
           >
-            <div className="w-8 h-8 rounded-full bg-[#6D4AFF]/10 flex items-center justify-center text-[#6D4AFF]">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="text-[10px] font-bold text-[#6D4AFF] uppercase tracking-wider">AI Accountability</span>
-              <span className="text-xs font-bold text-[#111111]">Follow-up enabled</span>
-            </div>
+            <Sparkles className="w-4 h-4" />
+            <span>Meet Ardy</span>
           </motion.div>
 
-          {/* Floating Card 2: 94% Follow-through */}
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            className="absolute top-[55%] right-[2%] sm:right-[6%] bg-white border border-[#ECECEC] rounded-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.03)] flex items-center gap-3 z-20 select-none"
+          <motion.h2 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+            className="text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-gray-900 leading-[1.05]"
           >
-            <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Growth Metrics</span>
-              <span className="text-xs font-bold text-[#111111]">94% success rate</span>
-            </div>
-          </motion.div>
+            Not another reminder.<br />
+            <span className="text-[#8B5CF6]">Someone who stays.</span>
+          </motion.h2>
 
-          {/* Floating Card 3: Adaptive Timer */}
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="absolute bottom-[10%] left-[8%] sm:left-[16%] bg-white border border-[#ECECEC] rounded-2xl p-4 shadow-[0_8px_30px_rgba(0,0,0,0.03)] flex items-center gap-3 z-20 select-none"
+          <motion.p 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+            className="text-gray-500 font-medium text-lg md:text-xl max-w-[500px] leading-snug tracking-normal mt-2"
           >
-            <div className="w-8 h-8 rounded-full bg-[#6D4AFF]/10 flex items-center justify-center text-[#6D4AFF]">
-              <Bell className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="text-[10px] font-bold text-[#6D4AFF] uppercase tracking-wider">Notification Style</span>
-              <span className="text-xs font-bold text-[#111111]">Personalized routines</span>
-            </div>
-          </motion.div>
-
+            Ardy isn't here to organize your list. Ardy is here for the one thing every app you've tried has failed at: staying with a task after the first reminder gets ignored.
+          </motion.p>
+          
         </div>
+
       </div>
     </section>
   );
